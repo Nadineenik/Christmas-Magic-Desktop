@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #3A261E;
+  --color-ink-muted: #6E4B32;
+  --color-paper: #FBF6EC;
+  --color-card: #FFFDF8;
+  --color-border: #E6D8C3;
+  --color-crimson: #A82A2A;
+  --color-cream: #F3E3C3;
+  --color-snow: #FAF8F4;
+  --color-pine: #5D823A;
+  --color-amber: #B67845;
+  --color-gold: #F5B841;
+  --color-blush: #E87138;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #3A261E;
+    font-family: "Nunito", system-ui, -apple-system, sans-serif;
+  }
+
+  html:not(.overlay-transparent),
+  html:not(.overlay-transparent) body {
+    background-color: #FBF6EC;
+  }
+
+  html.overlay-transparent,
+  html.overlay-transparent body {
+    background-color: transparent;
+    overflow: hidden;
+  }
+
+  body {
+    color: #3A261E;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Fraunces", Georgia, serif;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transparency checkerboard for alpha-channel overlay inspection */
+.alpha-checkerboard {
+  background-color: #FBF6EC;
+  background-image:
+    linear-gradient(45deg, #EFE5D3 25%, transparent 25%),
+    linear-gradient(-45deg, #EFE5D3 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #EFE5D3 75%),
+    linear-gradient(-45deg, transparent 75%, #EFE5D3 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+@keyframes gentle-snow {
+  0% {
+    transform: translateY(-12px) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(480px) translateX(18px);
+    opacity: 0;
+  }
+}
+
+.animate-snow-fall {
+  animation: gentle-snow var(--snow-duration, 9s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-snow-fall {
+    animation: none;
+  }
+}

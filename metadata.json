@@ -1,0 +1,6 @@
+{
+  "name": "Christmas Magic Desktop",
+  "description": "2D Storybook Style Guide, интерактивная палитра, спрайт-листы и симулятор праздничного оверлея для рабочего стола.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
